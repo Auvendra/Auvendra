@@ -285,7 +285,7 @@ def pulse(cx, cy, *, r=3.5, color=GOLD, dur=2.2) -> str:
 
 def hero() -> None:
     c = Card("hero", 470, "Auvendra",
-             "Frieren peeks out from between books on a shelf in golden light. Auvendra: video editor for hire. "
+             "Frieren peeks out from between books on a shelf in golden light. Auvendra: video editor for hire, coder for fun. "
              "I edit videos. I also build bots, sites and scripts. Based in Lithuania, edits in DaVinci Resolve, open for hire.",
              sky=[(0, DEEP), (1, NIGHT)], border="#2b55d8")
     rng = random.Random(5)
@@ -299,11 +299,11 @@ def hero() -> None:
         c.add(f'<circle class="mote" style="{delay(-i * .4)}" cx="{rng.uniform(520, 1040):.0f}" cy="{rng.uniform(120, 480):.0f}" r="{rng.choice([2, 2.5, 3, 4, 6])}" fill="url(#dust)"/>')
     x = 56
     c.add(c.text(x - 3, 134, "AUVENDRA", size=76, fill=WHITE, serif=True, spacing=2, cls="up", style=delay(.3)),
-          c.text(x, 172, "VIDEO EDITOR FOR HIRE", size=15, fill=GOLD, weight=700, spacing=1.6, cls="up", style=delay(.5)),
+          c.text(x, 172, "VIDEO EDITOR FOR HIRE · CODER FOR FUN", size=15, fill=GOLD, weight=700, spacing=1.6, cls="up", style=delay(.5)),
           c.text(x, 234, "I edit videos.", size=21, fill=WHITE, cls="up", style=delay(.7)),
           c.text(x, 266, "I also build bots, sites, scripts.", size=21, fill=WHITE, cls="up", style=delay(.8)),
           f'<g class="up" style="{delay(1)}">'
-          + typing(c, x, 322, [("captions", GOLD), ("animated titles", GOLD), ("light sweeps", GOLD), ("callouts", GOLD)],
+          + typing(c, x, 322, [("animated titles", GOLD), ("captions", GOLD), ("discord bots", GOLD), ("websites", GOLD), ("game scripts", GOLD)],
                    size=20, prompt="") + "</g>")
     for i, (fx, k, v) in enumerate([(x, "BASE", "Lithuania"), (x + 128, "EDITS IN", "DaVinci Resolve"), (x + 304, "STATUS", "open for hire")]):
         g = c.text(fx, 388, k, size=12, fill=MIST, weight=700, spacing=1.5)
@@ -359,12 +359,12 @@ def edit() -> None:
     c.save()
 
 
-STACK = [("EDITING", "DaVinci Resolve"), ("BUILDING", "Bots, websites, scripts"), ("LEARNING", "Python, SQL, APIs")]
+STACK = [("FOR HIRE", "Editing in DaVinci Resolve"), ("FOR FUN", "Bots, sites, scripts, apps"), ("LEARNING", "Python, SQL, APIs")]
 
 
 def stack() -> None:
-    c = Card("stack", 420, "What I work with",
-             "Frieren looks up through falling crystals. What I work with. "
+    c = Card("stack", 420, "What I do",
+             "Frieren looks up through falling crystals. What I do. "
              + " ".join(f"{k.capitalize()}: {v}." for k, v in STACK),
              sky=[(0, DEEP), (1, NIGHT)], border="#2b55d8")
     rng = random.Random(2)
@@ -374,7 +374,7 @@ def stack() -> None:
         r = rng.uniform(3, 9)
         c.add(f'<g transform="translate({rng.uniform(480, 1060):.0f} {rng.uniform(-30, 160):.0f})"><path class="fall" style="{delay(-i * .55)}" '
               f'd="M0,{-r * 1.7:.1f} L{r * .7:.1f},{-r * .3:.1f} L{r * .2:.1f},{r * 1.7:.1f} L{-r * .7:.1f},{r * .2:.1f}Z" fill="{ICE}" stroke="{WHITE}" stroke-width=".8"/></g>')
-    c.add(c.text(54, 104, "What I work with", size=40, fill=WHITE, serif=True, cls="up", style=delay(.2)))
+    c.add(c.text(54, 104, "What I do", size=40, fill=WHITE, serif=True, cls="up", style=delay(.2)))
     for i, (k, v) in enumerate(STACK):
         y = 168 + i * 74
         c.add(f'<g class="up" style="{delay(.4 + i * .12)}">' + c.text(56, y, k, size=13, fill=GOLD, weight=700, spacing=1.6)
@@ -465,7 +465,7 @@ def method() -> None:
 
 PROJECTS = [
     dict(title="ark.em", kind="GAME SCRIPT",
-         desc="My biggest build: a script for ARK with ESP, a custom HUD, a live map, "
+         desc="My biggest project: a script for ARK with ESP, a custom HUD, a live map, "
               "throw predictions, a structure planner and bots that do the farming.",
          key="SIZE", vals=["99,000+ lines", "source is private"]),
     dict(title="Doom Discord Bot", kind="DISCORD BOT",
@@ -476,7 +476,11 @@ PROJECTS = [
          desc="A tribe's invite-only website: strats, clips, build templates, calculators "
               "and role sign-ups, with separate access for members, allies and admins.",
          key="LIVE", vals=["doomtribe.lol", "28 active users"], live=True),
-    dict(title="OnlyUD", kind="REVIEW BUSINESS",
+    dict(title="Small apps", kind="DESKTOP",
+         desc="Little Windows apps written in Rust: a stopwatch that uses zero CPU while "
+              "paused, a recording converter, and one that turns PNG frames into video.",
+         key="WRITTEN IN", vals=["Rust"]),
+    dict(title="OnlyUD", section="And one business", kind="REVIEW BUSINESS",
          desc="A software review business I ran myself. I tested products for user "
               "safety, wrote detailed reviews and ratings, and told developers what to fix.",
          key="BEFORE IT CLOSED", vals=["3,000 users", "$2,500 earned"]),
@@ -484,13 +488,17 @@ PROJECTS = [
 
 
 def projects() -> None:
-    top, row = 104, 114
-    c = Card("projects", top + row * len(PROJECTS) + 4, "Other things I've built and run",
-             "Things I've worked on. " + " ".join(f"{p['title']}: {p['desc']} {', '.join(p['vals'])}." for p in PROJECTS),
+    top, row, gap = 104, 114, 66
+    c = Card("projects", top + row * len(PROJECTS) + gap + 4, "Coder for fun",
+             "Coder for fun. " + " ".join(f"{p['title']}: {p['desc']} {', '.join(p['vals'])}." for p in PROJECTS),
              sky=[(0, "#2456e6"), (1, "#0f2a8f")], border="#3d6cf0")
-    c.add(c.text(54, 70, "Other things I've built and run", size=34, fill=WHITE, serif=True))
+    c.add(c.text(54, 70, "Coder for fun", size=34, fill=WHITE, serif=True))
+    shift = 0
     for i, p in enumerate(PROJECTS):
-        t = top + i * row
+        if "section" in p:
+            shift = gap
+            c.add(c.text(54, top + i * row + gap - 18, p["section"], size=27, fill=WHITE, serif=True))
+        t = top + i * row + shift
         lines = textwrap.wrap(p["desc"], 54)
         if len(lines) > 4:
             raise SystemExit(f"{p['title']}: write-up runs to {len(lines)} lines, a row fits 4")

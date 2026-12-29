@@ -1,21 +1,21 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Frieren peeks out from between books in golden light. Auvendra: video editor for hire. I edit videos. I also build bots, sites and scripts. Based in Lithuania, edits in DaVinci Resolve, open for hire.">
+  <img src="assets/hero.svg" width="100%" alt="Frieren peeks out from between books in golden light. Auvendra: video editor for hire, coder for fun. I edit videos. I also build bots, sites and scripts. Based in Lithuania, edits in DaVinci Resolve, open for hire.">
 </p>
 
-I'm a video editor for hire, based in Lithuania. I edit in DaVinci Resolve: captions, animated titles, light sweeps and callouts.
+Video editor for hire, coder for fun. Based in Lithuania.
 
-I also build bots, websites and scripts, and I'm learning Python, SQL and APIs along the way.
+I edit in DaVinci Resolve: captions, animated titles, light sweeps and callouts. When I'm not editing I'm coding: Discord bots, websites, game scripts and small desktop apps. I'm learning Python, SQL and APIs along the way.
 
 <p align="center">
   <img src="assets/edit.svg" width="100%" alt="Video editor for hire: captions that move with the words, animated titles and text, light sweeps, outlines and callouts, edited in DaVinci Resolve. A playhead runs along an editing timeline.">
 </p>
 
 <p align="center">
-  <img src="assets/stack.svg" width="100%" alt="Frieren looks up through falling crystals. What I work with. Editing: DaVinci Resolve. Building: bots, websites, scripts. Learning: Python, SQL, APIs.">
+  <img src="assets/stack.svg" width="100%" alt="Frieren looks up through falling crystals. What I do. For hire: editing in DaVinci Resolve. For fun: bots, sites, scripts, apps. Learning: Python, SQL, APIs.">
 </p>
 
 <p align="center">
-  <img src="assets/projects.svg" width="100%" alt="Other things I've built and run. ark.em: a script for ARK with ESP, a custom HUD, a live map, throw predictions, a structure planner and farming bots, over 99,000 lines, source private. Doom Discord Bot: tracks activity, runs votes and timers, and handles invites and roles for an ARK tribe. Doomtribe: a tribe's invite-only website, live at doomtribe.lol with 28 active users. OnlyUD: a software review business I ran myself, 3,000 users and $2,500 earned before it closed.">
+  <img src="assets/projects.svg" width="100%" alt="Coder for fun. ark.em: a script for ARK with ESP, a custom HUD, a live map, throw predictions, a structure planner and farming bots, over 99,000 lines, source private. Doom Discord Bot: tracks activity, runs votes and timers, and handles invites and roles for an ARK tribe. Doomtribe: a tribe's invite-only website, live at doomtribe.lol with 28 active users. Small apps: little Windows apps written in Rust. And one business, OnlyUD: a software review business I ran myself, 3,000 users and $2,500 earned before it closed.">
 </p>
 
 <p align="center">
