@@ -1,21 +1,17 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Frieren peeks out from between books in golden light. Auvendra: video editor and tool builder. I edit videos. I build the tools I edit with. Based in Lithuania, edits in DaVinci Resolve, open for hire.">
+  <img src="assets/hero.svg" width="100%" alt="Frieren peeks out from between books in golden light. Auvendra: video editor for hire. I edit videos. I also build bots, sites and scripts. Based in Lithuania, edits in DaVinci Resolve, open for hire.">
 </p>
 
-I'm a video editor for hire. When part of an edit is slow, repetitive or just annoying, I build something that does it for me.
+I'm a video editor for hire, based in Lithuania. I edit in DaVinci Resolve: captions, animated titles, light sweeps and callouts.
 
-I work out exactly what it should do, test it, find what's wrong and keep going until it behaves how I wanted. I'm still learning Python, SQL and APIs along the way.
+I also build bots, websites and scripts, and I'm learning Python, SQL and APIs along the way.
 
 <p align="center">
   <img src="assets/edit.svg" width="100%" alt="Video editor for hire: captions that move with the words, animated titles and text, light sweeps, outlines and callouts, edited in DaVinci Resolve. A playhead runs along an editing timeline.">
 </p>
 
 <p align="center">
-  <img src="assets/tools.svg" width="100%" alt="Tools I built to edit faster. Floating Text: captions that pop, slide and sway with the words. Highlight: sweeps, outlines and arrows that track the shot. AV Text Animations: 26 animated title templates for DaVinci Resolve. Edit Timer: a tiny stopwatch for edits. Zip to MOV: PNG frames in, one transparent clip out. TS to MP4: drop a recording on it, get an MP4 back.">
-</p>
-
-<p align="center">
-  <img src="assets/code.svg" width="100%" alt="Frieren looks up through falling crystals beside a short Python function called make: build a draft from the idea, then keep reviewing and fixing until there are no notes left.">
+  <img src="assets/stack.svg" width="100%" alt="Frieren looks up through falling crystals. What I work with. Editing: DaVinci Resolve. Building: bots, websites, scripts. Learning: Python, SQL, APIs.">
 </p>
 
 <p align="center">
@@ -23,15 +19,15 @@ I work out exactly what it should do, test it, find what's wrong and keep going 
 </p>
 
 <p align="center">
-  <img src="assets/method.svg" width="100%" alt="How I build: find what takes too much time, explain exactly what it should do, get a first version working, test it, then fix it and go again. A wide-eyed chibi Frieren reacts: it broke. Then: oh, it works.">
+  <img src="assets/method.svg" width="100%" alt="How I build: find a problem worth solving, plan exactly what it should do, get a first version working, test it, then fix it and go again. A wide-eyed chibi Frieren blinks and talks it through: looks fine, it broke, fixing it, oh, it works.">
 </p>
 
 <p align="center">
-  <img src="assets/contact.svg" width="100%" alt="Pixel art of Frieren holding flowers in tall grass under a blue sky. Got footage? Or a job nobody wants to do twice?">
+  <img src="assets/contact.svg" width="100%" alt="Pixel art of Frieren holding flowers in tall grass under a blue sky. Got footage? I'm open for hire.">
 </p>
 
 **Open to** video editing work, plus automation and integration roles or freelance.
 
-**[→ Get in touch](https://github.com/Auvendra/Auvendra/issues/new?title=Hello%20Auvendra&body=What%20do%20you%20need%20edited%20or%20automated%3F)** and tell me what you need edited or automated.
+**[→ Get in touch](https://github.com/Auvendra/Auvendra/issues/new?title=Hello%20Auvendra&body=What%20do%20you%20need%20edited%20or%20built%3F)** and tell me what you need edited or built.
 
 <sub>Frieren: Beyond Journey's End © Kanehito Yamada, Tsukasa Abe / Shogakukan. Artwork belongs to its respective artists.</sub>

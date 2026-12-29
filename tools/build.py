@@ -220,7 +220,7 @@ def crystals() -> np.ndarray:
     return blue * k + a * (1 - k)
 
 
-def picture(a: np.ndarray, x, y, w, *, origin=None, quality=88, cls="push") -> str:
+def picture(a: np.ndarray, x, y, w, *, origin=None, quality=88, cls="push", over="") -> str:
     """Inline a picture at width w. origin = the point a slow push-in moves toward."""
     im = Image.fromarray((np.clip(a, 0, 1) * 255).round().astype(np.uint8))
     buf = io.BytesIO()
@@ -228,7 +228,7 @@ def picture(a: np.ndarray, x, y, w, *, origin=None, quality=88, cls="push") -> s
     uri = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
     h = w * im.height / im.width
     o = f' style="transform-origin:{origin[0]}px {origin[1]}px"' if origin else ""
-    return f'<g class="{cls}"{o}><image href="{uri}" x="{x}" y="{y}" width="{w}" height="{h:.1f}"/></g>'
+    return f'<g class="{cls}"{o}><image href="{uri}" x="{x}" y="{y}" width="{w}" height="{h:.1f}"/>{over}</g>'
 
 
 def fade(card: Card, key, x1, x2, colour, *, y1=0, y2=0) -> str:
@@ -239,9 +239,9 @@ def fade(card: Card, key, x1, x2, colour, *, y1=0, y2=0) -> str:
     return f'<rect width="{W}" height="{card.h}" fill="url(#{key})"/>'
 
 
-def typing(card: Card, x, y, phrases, *, size, prompt=">>> ", char_t=0.075, hold=1.7,
+def typing(card: Card, x, y, phrases, *, size, prompt="", char_t=0.075, hold=1.7,
            del_t=0.028, gap=0.4) -> str:
-    """Prompt line that types and erases each phrase in turn (SMIL)."""
+    """A line that types and erases each phrase in turn (SMIL)."""
     cw = size * ADV
     px = x + len(prompt) * cw
     t, spans = 0.0, []
@@ -258,7 +258,7 @@ def typing(card: Card, x, y, phrases, *, size, prompt=">>> ", char_t=0.075, hold
         pts = [(0.0, 0)] + [(tt / total, k * cw) for tt, k in ev]
         return ";".join(f"{tt:.4f}" for tt, _ in pts), [v for _, v in pts]
 
-    out = [card.text(x, y, prompt.rstrip(), size=size, fill=GOLD, weight=700)]
+    out = [card.text(x, y, prompt.rstrip(), size=size, fill=GOLD, weight=700)] if prompt else []
     for i, ((text, fill), ev) in enumerate(zip(phrases, spans)):
         times, vals = keyed(ev)
         width0 = len(text) * cw + 2 if i == 0 else 0  # what shows without SMIL
@@ -285,8 +285,8 @@ def pulse(cx, cy, *, r=3.5, color=GOLD, dur=2.2) -> str:
 
 def hero() -> None:
     c = Card("hero", 470, "Auvendra",
-             "Frieren peeks out from between books on a shelf in golden light. Auvendra: video editor and tool builder. "
-             "I edit videos, and I build the tools I edit with. Based in Lithuania, edits in DaVinci Resolve, open for hire.",
+             "Frieren peeks out from between books on a shelf in golden light. Auvendra: video editor for hire. "
+             "I edit videos. I also build bots, sites and scripts. Based in Lithuania, edits in DaVinci Resolve, open for hire.",
              sky=[(0, DEEP), (1, NIGHT)], border="#2b55d8")
     rng = random.Random(5)
     c.defs.append(f'<filter id="soft" x="-40%" y="-20%" width="180%" height="140%"><feGaussianBlur stdDeviation="22"/></filter><radialGradient id="dust"><stop offset="0" stop-color="#fff3cf"/><stop offset=".4" stop-color="{GOLD}" stop-opacity=".8"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>'
@@ -299,12 +299,12 @@ def hero() -> None:
         c.add(f'<circle class="mote" style="{delay(-i * .4)}" cx="{rng.uniform(520, 1040):.0f}" cy="{rng.uniform(120, 480):.0f}" r="{rng.choice([2, 2.5, 3, 4, 6])}" fill="url(#dust)"/>')
     x = 56
     c.add(c.text(x - 3, 134, "AUVENDRA", size=76, fill=WHITE, serif=True, spacing=2, cls="up", style=delay(.3)),
-          c.text(x, 172, "VIDEO EDITOR · TOOL BUILDER", size=15, fill=GOLD, weight=700, spacing=1.6, cls="up", style=delay(.5)),
+          c.text(x, 172, "VIDEO EDITOR FOR HIRE", size=15, fill=GOLD, weight=700, spacing=1.6, cls="up", style=delay(.5)),
           c.text(x, 234, "I edit videos.", size=21, fill=WHITE, cls="up", style=delay(.7)),
-          c.text(x, 266, "I build the tools I edit with.", size=21, fill=WHITE, cls="up", style=delay(.8)),
+          c.text(x, 266, "I also build bots, sites, scripts.", size=21, fill=WHITE, cls="up", style=delay(.8)),
           f'<g class="up" style="{delay(1)}">'
-          + typing(c, x, 322, [("cut(footage)", WHITE), ("caption(clip)", WHITE), ("automate(the_boring_part)", WHITE), ("render()", GOLD)],
-                   size=18) + "</g>")
+          + typing(c, x, 322, [("captions", GOLD), ("animated titles", GOLD), ("light sweeps", GOLD), ("callouts", GOLD)],
+                   size=20, prompt="") + "</g>")
     for i, (fx, k, v) in enumerate([(x, "BASE", "Lithuania"), (x + 128, "EDITS IN", "DaVinci Resolve"), (x + 304, "STATUS", "open for hire")]):
         g = c.text(fx, 388, k, size=12, fill=MIST, weight=700, spacing=1.5)
         if k == "STATUS":
@@ -359,44 +359,13 @@ def edit() -> None:
     c.save()
 
 
-TOOLS = [("Floating Text", "JAVASCRIPT", ["Captions that pop, slide", "and sway with the words."]),
-         ("Highlight", "JAVASCRIPT", ["Sweeps, outlines and arrows", "that track the shot."]),
-         ("AV Text Animations", "PYTHON", ["26 animated title templates", "for DaVinci Resolve."]),
-         ("Edit Timer", "RUST", ["A tiny stopwatch for edits.", "Zero CPU while paused."]),
-         ("Zip to MOV", "RUST", ["PNG frames in, one", "transparent clip out."]),
-         ("TS to MP4", "RUST", ["Drop a recording on it,", "get an MP4 back."])]
+STACK = [("EDITING", "DaVinci Resolve"), ("BUILDING", "Bots, websites, scripts"), ("LEARNING", "Python, SQL, APIs")]
 
 
-def tools() -> None:
-    c = Card("tools", 396, "Tools I built to edit faster",
-             "Tools I built to edit faster. " + " ".join(f"{n} ({s.capitalize()}): {' '.join(d)}" for n, s, d in TOOLS),
-             sky=[(0, WHITE), (1, "#edf3ff")], border="#b5caff")
-    c.add(c.text(54, 78, "Tools I built to edit faster", size=34, fill=INK, serif=True))
-    for i, (name, stack, desc) in enumerate(TOOLS):
-        x, y = 56 + (i % 3) * 304, 116 + (i // 3) * 134
-        c.add(f'<g class="up" style="{delay(.15 + i * .1)}"><path d="M{x},{y} h280" stroke="#b5caff" stroke-width="2"/>'
-              f'<path d="M{x},{y} h44" stroke="{ROYAL}" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="0 0;236 0;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".5 0 .5 1;.5 0 .5 1" dur="9s" begin="{-i * 1.3:.1f}s" repeatCount="indefinite"/></path>'
-              + c.text(x, y + 35, name, size=22, fill=INK, serif=True)
-              + c.text(x + 280, y + 33, stack, size=12, fill=GOLD_INK, weight=700, spacing=1, anchor="end")
-              + "".join(c.text(x, y + 63 + j * 22, ln, size=15, fill=SLATE) for j, ln in enumerate(desc)) + "</g>")
-    c.save()
-
-
-KW, FN, VAR, NOTE = SKY, GOLD, WHITE, "#8fa9e8"
-CODE = [
-    [("# every project, every time", NOTE)],
-    [("def ", KW), ("make", FN), ("(idea):", VAR)],
-    [("    draft = ", VAR), ("build", FN), ("(idea)", VAR)],
-    [("    while ", KW), ("notes := ", VAR), ("review", FN), ("(draft):", VAR)],
-    [("        draft = ", VAR), ("fix", FN), ("(draft, notes)", VAR)],
-    [("    return ", KW), ("draft", VAR)],
-]
-
-
-def code() -> None:
-    c = Card("code", 420, "How I make things, as code",
-             "Frieren looks up through falling crystals beside a short Python function called make: "
-             "build a draft from the idea, then keep reviewing and fixing until there are no notes left.",
+def stack() -> None:
+    c = Card("stack", 420, "What I work with",
+             "Frieren looks up through falling crystals. What I work with. "
+             + " ".join(f"{k.capitalize()}: {v}." for k, v in STACK),
              sky=[(0, DEEP), (1, NIGHT)], border="#2b55d8")
     rng = random.Random(2)
     c.add(picture(crystals(), 290, -14, 712, origin=(700, 200), quality=90),
@@ -405,57 +374,92 @@ def code() -> None:
         r = rng.uniform(3, 9)
         c.add(f'<g transform="translate({rng.uniform(480, 1060):.0f} {rng.uniform(-30, 160):.0f})"><path class="fall" style="{delay(-i * .55)}" '
               f'd="M0,{-r * 1.7:.1f} L{r * .7:.1f},{-r * .3:.1f} L{r * .2:.1f},{r * 1.7:.1f} L{-r * .7:.1f},{r * .2:.1f}Z" fill="{ICE}" stroke="{WHITE}" stroke-width=".8"/></g>')
-    x, size, total = 56, 17.5, 15.0
-    cw, t = size * ADV, .5
-    for i, runs in enumerate(CODE):
-        y, n = 120 + i * 37, sum(len(s) for s, _ in runs)
-        lead = len(runs[0][0]) - len(runs[0][0].lstrip())
-        end, full = t + (n - lead) * .055, n * cw + 4
-        c.defs.append(f'<clipPath id="cl{i}"><rect x="{x}" y="{y - 22}" width="{full:.0f}" height="32">'
-                      f'<animate attributeName="width" dur="{total}s" repeatCount="indefinite" '
-                      f'keyTimes="0;{t / total:.4f};{end / total:.4f};.97;1" values="0;{lead * cw:.0f};{full:.0f};{full:.0f};0"/></rect></clipPath>')
-        c.add(f'<g clip-path="url(#cl{i})">' + c.text(x, y, runs, size=size, fill=WHITE) + "</g>")
-        t = end + .3
-    c.add(c.text(x, 354, [(">>> ", GOLD), ("make(something_good)", WHITE)], size=size, fill=WHITE, weight=700),
-          f'<rect class="blink" x="{x + 24 * cw + 4:.0f}" y="339" width="9" height="19" fill="{GOLD}"/>')
+    c.add(c.text(54, 104, "What I work with", size=40, fill=WHITE, serif=True, cls="up", style=delay(.2)))
+    for i, (k, v) in enumerate(STACK):
+        y = 168 + i * 74
+        c.add(f'<g class="up" style="{delay(.4 + i * .12)}">' + c.text(56, y, k, size=13, fill=GOLD, weight=700, spacing=1.6)
+              + c.text(56, y + 29, v, size=20, fill=WHITE) + "</g>")
     c.save()
 
 
-STEPS = [("Find", "what takes too much time?"), ("Explain", "exactly what it should do."),
+STEPS = [("Find", "a problem worth solving."), ("Plan", "exactly what it should do."),
          ("Build", "get a first version working."), ("Test", "use it properly. break it."),
-         ("Fix", "say what's wrong, go again.")]
+         ("Fix", "find what's wrong, go again.")]
+
+
+LOOP = 14.0  # seconds for one run through the steps
+VISITS = [0, 1, 2, 3, 4, 3]  # which step the marker sits on, in order
+LINES = {0: "hm?", 2: "looks fine.", 3: "it broke.", 4: "fixing it.", 5: "oh. it works."}  # visit -> speech bubble
+BLINKS = [1.5, 3.2, 5.5, 5.8, 8.3, 10.9, 13.2]
+
+
+def switch(windows, base=0) -> str:
+    """Show an element only during [(start, end), ...] seconds of the loop."""
+    kt, vals = ["0"], ["0"]
+    for a, b in windows:
+        if a <= 0:
+            vals[0] = "1"
+        else:
+            kt.append(f"{a / LOOP:.4f}")
+            vals.append("1")
+        if b < LOOP:
+            kt.append(f"{b / LOOP:.4f}")
+            vals.append("0")
+    return (f'<animate attributeName="opacity" calcMode="discrete" dur="{LOOP}s" repeatCount="indefinite" '
+            f'keyTimes="{";".join(kt)}" values="{";".join(vals)}"/>')
+
+
+def face(x, y, k, skin) -> str:
+    """Blinking eyes and a talking mouth, drawn over the chibi in the picture's own 736 px coordinates."""
+    dark = "#33191a"
+    lids = (f'<g fill="{skin}"><path d="M204,392 L204,372 L209,360 L225,345 L233,335 L246,325 L262,321.5 L284,320 L302,322 L316,328 L329,338 L328,352 L326,396 L312,411 L262,412 L222,409Z"/>'
+            '<path d="M430,331 L443,321 L460,314 L485,309.5 L505,312 L513,318 L524,327 L537,337 L547,349 L551,364 L547,380 L542,392 L520,399 L497,404 L450,406 L434,394 L431,360Z"/></g>'
+            f'<g fill="none" stroke="{dark}" stroke-width="9" stroke-linecap="round"><path d="M206,384 Q262,414 322,390"/><path d="M438,388 Q494,408 547,376"/>'
+            '<path d="M219,392 L209,403 M534,384 L545,394" stroke-width="6"/></g>')
+    shut = "M381,470 C388,474 395,474 400,469 C395,475 388,476 381,473 C374,476 367,475 362,469 C367,474 374,474 381,470Z"
+    half = "M381,457 C392,458 403,466 402,474 C400,483 391,484 381,484 C371,484 362,483 360,474 C359,466 370,458 381,457Z"
+    wide = "M381,449 C397,449 413,457 410,468 C406,484 394,489 381,489 C368,489 356,484 352,468 C349,457 365,449 381,449Z"
+    tall = "M381,443 C391,446 405,466 405,479 C403,491 392,491 381,491 C370,491 359,491 357,479 C357,466 371,446 381,443Z"
+    step, talk, kt, vals = LOOP / len(VISITS), [], ["0"], [shut]
+    for v, line in LINES.items():
+        t = v * step + .12
+        n = max(3, round(len(line) * .85))
+        talk.append((t, t + n * .115 + .1))
+        for i in range(n + 1):
+            kt.append(f"{(t + i * .115) / LOOP:.4f}")
+            vals.append(shut if i in (0, n) else [half, wide, half, tall, shut, wide, half, shut, tall][i % 9])
+    kt.append("1")
+    vals.append(shut)
+    mouth = (f'<g opacity="0"><path d="M381,434 C400,436 415,460 414,480 C412,498 396,499 381,499 C366,499 350,498 348,480 C347,460 362,436 381,434Z" fill="{skin}"/>'
+             f'<path d="{shut}" fill="#ea9f95" stroke="{dark}" stroke-width="5.4" stroke-linejoin="round"><animate attributeName="d" dur="{LOOP}s" repeatCount="indefinite" '
+             f'keyTimes="{";".join(kt)}" values="{";".join(vals)}"/></path>{switch(talk)}</g>')
+    return (f'<g transform="translate({x} {y}) scale({k:.4f})">{mouth}'
+            f'<g opacity="0">{lids}{switch([(b, b + .14) for b in BLINKS])}</g></g>')
 
 
 def method() -> None:
     c = Card("method", 420, "How I build",
              "How I build: " + " ".join(f"{a}, {b}" for a, b in STEPS)
-             + " Beside it, a wide-eyed chibi Frieren reacts: it broke. Then: oh, it works.",
+             + " Beside it, a wide-eyed chibi Frieren blinks and talks it through: " + " ".join(LINES.values()),
              sky=[(0, WHITE), (1, WHITE)], border="#b5caff")
     chibi = np.clip(load("chibi.jpg") / .965, 0, 1)
-    c.add(picture(chibi, 604, 36, 396, cls="bob", quality=90),
+    skin = "#" + "".join(f"{round(v * 255):02x}" for v in np.median(chibi[415:432, 330:430].reshape(-1, 3), axis=0))
+    c.add(picture(chibi, 604, 36, 396, cls="bob", quality=90, over=face(604, 36, 396 / 736, skin)),
           fade(c, "ear", 604, 640, WHITE),
           c.text(54, 82, "How I build", size=34, fill=INK, serif=True))
-    ys, cycle = [138 + i * 58 for i in range(5)], 10
+    ys, n = [138 + i * 58 for i in range(5)], len(VISITS)
     c.add(f'<path d="M66,{ys[0]} V{ys[-1]}" stroke="#b5caff" stroke-width="2"/>')
     for y, (name, line) in zip(ys, STEPS):
         c.add(f'<circle cx="66" cy="{y}" r="7" fill="{WHITE}" stroke="{ROYAL}" stroke-width="2.6"/>',
               c.text(94, y + 7, name, size=23, fill=INK, serif=True), c.text(196, y + 6, line, size=16, fill=SLATE))
-    # Find -> Fix, then back up to Test and round again before it settles
-    stops = [0, 1, 2, 3, 4, 3, 4]
-    kt, vals = [], []
-    for i, k in enumerate(stops):
-        kt += [i / 7, (i + .7) / 7]
-        vals += [f"66 {ys[k]}"] * 2
-    kt.append(1)
-    vals.append(f"66 {ys[0]}")
-    c.add(f'<g><circle r="12" fill="{GOLD}" opacity=".35"/><circle r="7" fill="#f2b32c"/><animateTransform attributeName="transform" type="translate" dur="{cycle}s" repeatCount="indefinite" '
+    kt = [t for i in range(n) for t in (i / n, (i + .75) / n)] + [1]
+    vals = [f"66 {ys[k]}" for k in VISITS for _ in (0, 1)] + [f"66 {ys[0]}"]
+    c.add(f'<g><circle r="12" fill="{GOLD}" opacity=".35"/><circle r="7" fill="#f2b32c"/><animateTransform attributeName="transform" type="translate" dur="{LOOP}s" repeatCount="indefinite" '
           f'keyTimes="{";".join(f"{k:.3f}" for k in kt)}" values="{";".join(vals)}"/></g>')
-    # speech bubble: broken until the last pass
-    bubble = lambda s, on, base: (  # noqa: E731
-        f'<g opacity="{base}"><path d="M584,48 h150 a12,12 0 0 1 12,12 v30 a12,12 0 0 1 -12,12 h-22 l12,20 l-32,-20 h-108 a12,12 0 0 1 -12,-12 v-30 a12,12 0 0 1 12,-12Z" fill="{ROYAL}"/>'
-        + c.text(659, 81, s, size=17, fill=WHITE, weight=700, anchor="middle")
-        + f'<animate attributeName="opacity" calcMode="discrete" dur="{cycle}s" repeatCount="indefinite" keyTimes="0;.43;.857;1" values="{on}"/></g>')
-    c.add(bubble("it broke.", "0;1;0;0", 1), bubble("oh. it works.", "0;0;1;0", 0))
+    for v, line in LINES.items():
+        a = v * LOOP / n
+        c.add(f'<g opacity="{int(line == "it broke.")}"><path d="M584,48 h150 a12,12 0 0 1 12,12 v30 a12,12 0 0 1 -12,12 h-22 l12,20 l-32,-20 h-108 a12,12 0 0 1 -12,-12 v-30 a12,12 0 0 1 12,-12Z" fill="{ROYAL}"/>'
+              + c.text(659, 81, line, size=17, fill=WHITE, weight=700, anchor="middle") + switch([(a, a + LOOP / n)]) + "</g>")
     c.save()
 
 
@@ -503,9 +507,9 @@ def projects() -> None:
 
 
 def footer() -> None:
-    c = Card("contact", 440, "Got footage? Or a job nobody wants to do twice?",
+    c = Card("contact", 440, "Got footage? I'm open for hire.",
              "Pixel art of Frieren holding flowers in tall grass, staff behind, under a blue sky. "
-             "Got footage? Or a job nobody wants to do twice?",
+             "Got footage? I'm open for hire.",
              sky=[(0, "#3a6fd0"), (1, "#163a8c")], border="#6f9df8")
     rng = random.Random(3)
     c.add(picture(load("pixel.jpg"), 0, -14, 1000, origin=(500, 330), quality=92),
@@ -514,7 +518,7 @@ def footer() -> None:
         s = rng.choice([4, 4, 5, 7])
         c.add(f'<rect class="drift" style="{delay(-i * .5)}" x="{rng.uniform(320, 1240):.0f}" y="{rng.uniform(310, 500):.0f}" width="{s}" height="{s}" fill="{GOLD if i % 5 == 0 else WHITE}"/>')
     c.add(c.text(54, 84, "Got footage?", size=44, fill=WHITE, serif=True, cls="up", style=delay(.2)),
-          c.text(56, 122, "Or a job nobody wants to do twice?", size=17, fill=WHITE, cls="up", style=delay(.4)))
+          c.text(56, 122, "I'm open for hire.", size=17, fill=WHITE, cls="up", style=delay(.4)))
     c.save()
 
 
@@ -522,8 +526,7 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     hero()
     edit()
-    tools()
-    code()
+    stack()
     method()
     projects()
     footer()
