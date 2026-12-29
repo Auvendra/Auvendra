@@ -4,7 +4,7 @@
 
 I'm a video editor for hire. When part of an edit is slow, repetitive or just annoying, I build something that does it for me.
 
-I build with AI. I explain exactly what I want, AI writes most of the code, and I handle the directions, the testing and figuring out what's wrong. I'm still learning Python, SQL and APIs along the way.
+I work out exactly what it should do, test it, find what's wrong and keep going until it behaves how I wanted. I'm still learning Python, SQL and APIs along the way.
 
 <p align="center">
   <img src="assets/edit.svg" width="100%" alt="Video editor for hire: captions that move with the words, animated titles and text, light sweeps, outlines and callouts, edited in DaVinci Resolve. A playhead runs along an editing timeline.">
@@ -23,14 +23,14 @@ I build with AI. I explain exactly what I want, AI writes most of the code, and 
 </p>
 
 <p align="center">
-  <img src="assets/method.svg" width="100%" alt="How I build: find what takes too much time, explain exactly what it should do, build it with AI, test it, then fix it and go again. A wide-eyed chibi Frieren reacts: it broke. Then: oh, it works.">
+  <img src="assets/method.svg" width="100%" alt="How I build: find what takes too much time, explain exactly what it should do, get a first version working, test it, then fix it and go again. A wide-eyed chibi Frieren reacts: it broke. Then: oh, it works.">
 </p>
 
 <p align="center">
   <img src="assets/contact.svg" width="100%" alt="Pixel art of Frieren holding flowers in tall grass under a blue sky. Got footage? Or a job nobody wants to do twice?">
 </p>
 
-**Open to** video editing work, plus automation, integration and applied AI roles or freelance.
+**Open to** video editing work, plus automation and integration roles or freelance.
 
 **[→ Get in touch](https://github.com/Auvendra/Auvendra/issues/new?title=Hello%20Auvendra&body=What%20do%20you%20need%20edited%20or%20automated%3F)** and tell me what you need edited or automated.
 

@@ -422,7 +422,7 @@ def code() -> None:
 
 
 STEPS = [("Find", "what takes too much time?"), ("Explain", "exactly what it should do."),
-         ("Build", "AI writes the code, I direct it."), ("Test", "use it properly. break it."),
+         ("Build", "get a first version working."), ("Test", "use it properly. break it."),
          ("Fix", "say what's wrong, go again.")]
 
 
